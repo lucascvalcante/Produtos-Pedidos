@@ -2,8 +2,6 @@ package uel.br.api;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.server.ResponseStatusException;
-
 import jakarta.validation.Valid;
 
 import java.net.URI;
@@ -28,7 +26,7 @@ public class ProdutoController {
     @GetMapping("/{id}")
     public Produto buscarID(@PathVariable Long id){
         return repository.findById(id).orElseThrow(() -> 
-          new ResponseStatusException(HttpStatus.NOT_FOUND, "Produto não encontrado"));
+          new ProdutoNaoEncontradoException(id));
     }
 
     @PostMapping
