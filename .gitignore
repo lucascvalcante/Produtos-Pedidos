@@ -1,0 +1,17 @@
+# Java / Maven / Gradle
+target/
+build/
+.gradle/
+*.class
+# Banco H2 em arquivo
+data/
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+# IDEs
+.idea/
+.vscode/
+*.iml
+.DS_Store
