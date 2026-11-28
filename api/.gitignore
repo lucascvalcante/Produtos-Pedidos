@@ -1,17 +1,33 @@
-# Java / Maven / Gradle
+HELP.md
 target/
-build/
-.gradle/
-*.class
-# Banco H2 em arquivo
-data/
-# Node / Expo
-node_modules/
-.expo/
-dist/
-web-build/
-# IDEs
-.idea/
-.vscode/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
 *.iml
-.DS_Stores
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
