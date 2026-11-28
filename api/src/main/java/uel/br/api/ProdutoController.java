@@ -3,6 +3,7 @@ package uel.br.api;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import jakarta.validation.Valid;
+import uel.br.api.controle.ProdutoNaoEncontradoException;
 
 import java.net.URI;
 import java.util.List;
@@ -38,7 +39,7 @@ public class ProdutoController {
     }
 
     @PutMapping("/{id}") 
-    public Produto atualizar(@Valid @PathVariable Long id, @RequestBody Produto dados){
+    public Produto atualizar(@PathVariable Long id, @Valid @RequestBody Produto dados){
         Produto existe = buscarID(id);
         existe.setNome(dados.getNome());
         existe.setPreco(dados.getPreco());
