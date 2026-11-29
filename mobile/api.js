@@ -38,3 +38,17 @@ export async function buscarPedido(id) {
   }
   return await resposta.json();
 }
+
+export async function cancelarPedido(id) {
+  let resposta;
+  try {
+    resposta = await fetch(API_URL + '/pedidos/' + id, { method: 'DELETE' });
+  } catch (e) {
+    throw new Error('Não foi possível conectar à API. Verifique sua conexão.');
+  }
+
+  if (!resposta.ok) {
+    const corpo = await resposta.json();
+    throw new Error(corpo.detail);
+  }
+}

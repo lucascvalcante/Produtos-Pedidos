@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { buscarPedido } from '../api';
-import { lerIdsPedidos } from '../storage';
+import { Alert, Button, FlatList, StyleSheet, Text, View } from 'react-native';
+import { buscarPedido, cancelarPedido } from '../api';
+import { lerIdsPedidos, removerIdPedido } from '../storage';
 
 function formatarData(data) {
   const [dia, hora] = data.split('T');
@@ -11,24 +11,46 @@ function formatarData(data) {
 
 export default function MeusPedidosScreen() {
   const [pedidos, setPedidos] = useState([]);
+  const [erro, setErro] = useState('');
+
+  async function carregar() {
+    const ids = await lerIdsPedidos();
+    const lista = [];
+    for (const id of ids) {
+      try {
+        lista.push(await buscarPedido(id));
+      } catch (e) {
+      }
+    }
+    setPedidos(lista);
+  }
 
   useEffect(() => {
-    async function carregar() {
-      const ids = await lerIdsPedidos();
-      const lista = [];
-      for (const id of ids) {
-        try {
-          lista.push(await buscarPedido(id));
-        } catch (e) {
-        }
-      }
-      setPedidos(lista);
-    }
     carregar();
   }, []);
 
+  async function cancelar(id) {
+    setErro('');
+    try {
+      await cancelarPedido(id);
+      await removerIdPedido(id);
+      await carregar();
+    } catch (e) {
+      setErro(e.message);
+    }
+  }
+
+  function confirmarCancelamento(id) {
+    Alert.alert('Cancelar pedido', 'Deseja cancelar este pedido?', [
+      { text: 'Não', style: 'cancel' },
+      { text: 'Sim', onPress: () => cancelar(id) },
+    ]);
+  }
+
   return (
     <View style={styles.container}>
+      {erro !== '' && <Text style={styles.erro}>{erro}</Text>}
+
       <FlatList
         data={pedidos}
         keyExtractor={(item) => String(item.id)}
@@ -39,6 +61,7 @@ export default function MeusPedidosScreen() {
             <Text>Data: {formatarData(item.data)}</Text>
             <Text>Produto: {item.produto.nome}</Text>
             <Text>Quantidade: {item.quantidade}</Text>
+            <Button title="Cancelar pedido" onPress={() => confirmarCancelamento(item.id)} />
           </View>
         )}
       />
@@ -50,4 +73,5 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: '#fff' },
   item: { borderBottomWidth: 1, borderColor: '#ccc', paddingVertical: 10 },
   nome: { fontWeight: 'bold', fontSize: 16 },
+  erro: { color: 'red', marginBottom: 8 },
 });

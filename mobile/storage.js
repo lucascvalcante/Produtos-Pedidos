@@ -12,3 +12,9 @@ export async function salvarIdPedido(id) {
   ids.push(id);
   await AsyncStorage.setItem(CHAVE, JSON.stringify(ids));
 }
+
+export async function removerIdPedido(id) {
+  const ids = await lerIdsPedidos();
+  const restantes = ids.filter((x) => x !== id);
+  await AsyncStorage.setItem(CHAVE, JSON.stringify(restantes));
+}
