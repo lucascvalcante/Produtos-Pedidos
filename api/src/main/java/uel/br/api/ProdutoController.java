@@ -3,6 +3,7 @@ package uel.br.api;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import jakarta.validation.Valid;
+import uel.br.api.controle.ProdutoEmPedidoException;
 import uel.br.api.controle.ProdutoNaoEncontradoException;
 
 import java.net.URI;
@@ -14,9 +15,11 @@ import org.springframework.web.bind.annotation.*;
 public class ProdutoController {
     
     private final ProdutoRepository repository;
+    private final PedidoRepository pedidoRepository;
 
-    public ProdutoController(ProdutoRepository repository){
+    public ProdutoController(ProdutoRepository repository, PedidoRepository pedidoRepository){
         this.repository = repository;
+        this.pedidoRepository = pedidoRepository;
     }
 
     @GetMapping
@@ -52,6 +55,10 @@ public class ProdutoController {
     @ResponseStatus(HttpStatus.NO_CONTENT) 
     public void deletar(@PathVariable Long id){
         buscarID(id);
+        
+        if(pedidoRepository.existsByProdutoId(id)){
+            throw new ProdutoEmPedidoException(id);
+        }
         repository.deleteById(id);
     }
 }
