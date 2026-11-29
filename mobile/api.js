@@ -30,3 +30,11 @@ export async function criarPedido(produtoId, quantidade) {
 
   return corpo;
 }
+
+export async function buscarPedido(id) {
+  const resposta = await fetch(API_URL + '/pedidos/' + id);
+  if (!resposta.ok) {
+    throw new Error('Pedido ' + id + ' não encontrado.');
+  }
+  return await resposta.json();
+}

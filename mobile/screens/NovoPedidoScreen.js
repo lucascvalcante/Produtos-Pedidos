@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Alert, Button, StyleSheet, Text, TextInput, View } from 'react-native';
 import { criarPedido } from '../api';
+import { salvarIdPedido } from '../storage';
 
 export default function NovoPedidoScreen({ route, navigation }) {
   const { produto } = route.params;
@@ -10,7 +11,8 @@ export default function NovoPedidoScreen({ route, navigation }) {
   async function confirmar() {
     setErro('');
     try {
-      await criarPedido(produto.id, Number(quantidade));
+      const pedido = await criarPedido(produto.id, Number(quantidade));
+      await salvarIdPedido(pedido.id);
       Alert.alert('Pedido criado', 'Seu pedido foi registrado com sucesso.');
       navigation.goBack();
     } catch (e) {
