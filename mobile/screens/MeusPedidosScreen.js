@@ -14,15 +14,21 @@ export default function MeusPedidosScreen() {
   const [erro, setErro] = useState('');
 
   async function carregar() {
-    const ids = await lerIdsPedidos();
-    const lista = [];
-    for (const id of ids) {
-      try {
-        lista.push(await buscarPedido(id));
-      } catch (e) {
+    setErro('');
+    try {
+      const ids = await lerIdsPedidos();
+      const lista = [];
+      for (const id of ids) {
+        const pedido = await buscarPedido(id);
+        if (pedido !== null) {
+          lista.push(pedido);
+        }
       }
+      setPedidos(lista);
+    } catch (e) {
+      setPedidos([]);
+      setErro(e.message);
     }
-    setPedidos(lista);
   }
 
   useEffect(() => {
@@ -49,12 +55,19 @@ export default function MeusPedidosScreen() {
 
   return (
     <View style={styles.container}>
-      {erro !== '' && <Text style={styles.erro}>{erro}</Text>}
+      {erro !== '' && (
+        <View>
+          <Text style={styles.erro}>{erro}</Text>
+          <Button title="Tentar novamente" onPress={carregar} />
+        </View>
+      )}
 
       <FlatList
         data={pedidos}
         keyExtractor={(item) => String(item.id)}
-        ListEmptyComponent={<Text>Nenhum pedido encontrado neste aparelho.</Text>}
+        ListEmptyComponent={
+          erro === '' ? <Text>Nenhum pedido encontrado neste aparelho.</Text> : null
+        }
         renderItem={({ item }) => (
           <View style={styles.item}>
             <Text style={styles.nome}>Pedido {item.id}</Text>

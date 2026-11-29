@@ -2,9 +2,20 @@ export const API_URL = 'http://192.168.0.94:8080';
 
 
 export async function listarProdutos() {
-  const resposta = await fetch(API_URL + '/produtos');
+  let resposta;
+  try {
+    resposta = await fetch(API_URL + '/produtos');
+  } catch (e) {
+    throw new Error('Não foi possível conectar à API. Verifique sua conexão.');
+  }
+
+  if (!resposta.ok) {
+    throw new Error('Não foi possível carregar os produtos.');
+  }
+
   return await resposta.json();
 }
+
 
 export async function criarPedido(produtoId, quantidade) {
   let resposta;
@@ -31,13 +42,25 @@ export async function criarPedido(produtoId, quantidade) {
   return corpo;
 }
 
+
 export async function buscarPedido(id) {
-  const resposta = await fetch(API_URL + '/pedidos/' + id);
-  if (!resposta.ok) {
-    throw new Error('Pedido ' + id + ' não encontrado.');
+  let resposta;
+  try {
+    resposta = await fetch(API_URL + '/pedidos/' + id);
+  } catch (e) {
+    throw new Error('Não foi possível conectar à API. Verifique sua conexão.');
   }
+
+  if (resposta.status === 404) {
+    return null;
+  }
+  if (!resposta.ok) {
+    throw new Error('Não foi possível carregar os pedidos.');
+  }
+
   return await resposta.json();
 }
+
 
 export async function cancelarPedido(id) {
   let resposta;
