@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { listarProdutos } from '../api';
 
-export default function ProdutosScreen() {
+export default function ProdutosScreen({ navigation }) {
   const [produtos, setProdutos] = useState([]);
 
   useEffect(() => {
@@ -19,11 +19,14 @@ export default function ProdutosScreen() {
         data={produtos}
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => (
-          <View style={styles.item}>
+          <Pressable
+            style={styles.item}
+            onPress={() => navigation.navigate('NovoPedido', { produto: item })}
+          >
             <Text style={styles.nome}>{item.nome}</Text>
             <Text>{item.descricao}</Text>
             <Text>R$ {item.preco} | Estoque: {item.estoque}</Text>
-          </View>
+          </Pressable>
         )}
       />
     </View>
@@ -34,4 +37,4 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: '#fff' },
   item: { borderBottomWidth: 1, borderColor: '#ccc', paddingVertical: 10 },
   nome: { fontWeight: 'bold', fontSize: 16 },
-}); 
+});
