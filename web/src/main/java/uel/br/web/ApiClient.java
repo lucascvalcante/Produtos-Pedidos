@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
+import org.springframework.http.MediaType;
+
 @Service 
 public class ApiClient {
     
@@ -17,6 +19,35 @@ public class ApiClient {
 
     public ApiClient(@Value("${api.url}") String apiUrl){
         this.restClient = RestClient.builder().baseUrl(apiUrl).build();
+    }
+
+    public Produto buscaProduto(Long id){
+        return executar(() -> restClient.get().uri("/produtos/{id}", id).
+            retrieve().body(Produto.class));
+    }
+
+    public Produto criarProduto(Produto produto){
+        return executar(() -> restClient.post().uri("/produtos").
+            contentType(MediaType.APPLICATION_JSON).
+            body(produto).retrieve().body(Produto.class));
+    }
+
+    public Produto atualizarProduto(Long id, Produto produto) {
+        return executar(() -> restClient.put().uri("/produtos/{id}", id)
+            .contentType(MediaType.APPLICATION_JSON)
+            .body(produto)
+            .retrieve()
+            .body(Produto.class));
+}
+
+    public void removerProduto(Long id) {
+        executar(() -> {
+            restClient.delete()
+                .uri("/produtos/{id}", id)
+                .retrieve()
+                .toBodilessEntity();
+            return null;
+        });
     }
 
     public List<Produto> listarProdutos() {

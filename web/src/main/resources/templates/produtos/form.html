@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${titulo}">Produto</title>
+</head>
+<body>
+    <h1 th:text="${titulo}"></h1>
+
+    <p th:if="${erro}" th:text="${erro}" style="color: red;"></p>
+
+    <form th:action="@{${acao}}" th:object="${produto}" method="post">
+        <p>
+            <label>Nome:<br>
+                <input type="text" th:field="*{nome}">
+            </label>
+            <span th:if="${erros?.containsKey('nome')}" th:text="${erros['nome']}" style="color: red;"></span>
+        </p>
+        <p>
+            <label>Descrição:<br>
+                <input type="text" th:field="*{descricao}">
+            </label>
+            <span th:if="${erros?.containsKey('descricao')}" th:text="${erros['descricao']}" style="color: red;"></span>
+        </p>
+        <p>
+            <label>Preço:<br>
+                <input type="number" step="0.01" th:field="*{preco}">
+            </label>
+            <span th:if="${erros?.containsKey('preco')}" th:text="${erros['preco']}" style="color: red;"></span>
+        </p>
+        <p>
+            <label>Estoque:<br>
+                <input type="number" step="1" th:field="*{estoque}">
+            </label>
+            <span th:if="${erros?.containsKey('estoque')}" th:text="${erros['estoque']}" style="color: red;"></span>
+        </p>
+        <button type="submit">Salvar</button>
+        <a th:href="@{/produtos}">Cancelar</a>
+    </form>
+</body>
+</html>
