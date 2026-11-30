@@ -3,6 +3,10 @@ Lucas Cabeça Cavalcante
 
 O sistema permite gerenciar produtos e registrar pedidos por meio de três aplicações:
 
+- **API REST:** desenvolvida com Spring Boot e Spring Data JPA.
+- **Aplicação Web:** desenvolvida com Spring Boot e Thymeleaf, utilizada pelo dono da loja.
+- **Aplicativo Mobile:** desenvolvido com React Native e Expo, utilizado pelos clientes.
+
 ## 1. Estrutura do Projeto
 
 ```text
