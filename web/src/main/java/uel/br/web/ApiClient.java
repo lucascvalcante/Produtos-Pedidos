@@ -86,4 +86,11 @@ public class ApiClient {
         }
         return new ApiException(mensagem, erros);
     }    
+
+    public List<Pedido> listarPedidos() {
+        return executar(() -> restClient.get()
+            .uri("/pedidos")
+            .retrieve()
+            .body(new ParameterizedTypeReference<List<Pedido>>() {}));
+}
 }
