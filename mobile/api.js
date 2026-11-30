@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 
 const API_URL_WEB = 'http://localhost:8080';
+//Insira seu endereço de IP aqui: 'http://seu_IP:8080
 const API_URL_MOBILE = 'http://191.52.68.54:8080';
 
 export const API_URL =
