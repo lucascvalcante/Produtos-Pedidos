@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pedidos</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+    <header class="topo">
+        <span class="marca">Loja</span>
+        <a th:href="@{/produtos}">Produtos</a>
+        <a th:href="@{/pedidos}" class="ativo">Pedidos</a>
+    </header>
+
+    <main class="conteudo">
+        <p class="alerta alerta-erro" th:if="${erro}" th:text="${erro}"></p>
+
+        <div class="barra">
+            <div>
+                <h1>Pedidos</h1>
+            </div>
+        </div>
+
+        <article class="ingresso" th:each="p : ${pedidos}">
+            <div class="ingresso-corpo">
+                <span class="ingresso-tipo"
+                      th:text="'Pedido nº ' + ${#numbers.formatInteger(p.id, 4)}"></span>
+                <h2 class="ingresso-titulo" th:text="${p.produto.nome}"></h2>
+                <p class="ingresso-data"
+                   th:text="${#temporals.format(p.data, 'dd/MM/yyyy')} + ' às ' + ${#temporals.format(p.data, 'HH:mm')}"></p>
+                <p class="ingresso-desc" th:text="${p.produto.descricao}"></p>
+            </div>
+            <div class="ingresso-canhoto">
+                <span class="rotulo">Quantidade</span>
+                <span class="valor" th:text="${p.quantidade}"></span>
+                <span class="rotulo">Total</span>
+                <span class="valor"
+                      th:text="'R$ ' + ${#numbers.formatDecimal(p.produto.preco * p.quantidade, 1, 'POINT', 2, 'COMMA')}"></span>
+                <span class="valor-pequeno"
+                      th:text="'R$ ' + ${#numbers.formatDecimal(p.produto.preco, 1, 'POINT', 2, 'COMMA')} + ' cada'"></span>
+            </div>
+        </article>
+
+        <p class="vazio" th:if="${#lists.isEmpty(pedidos)}">Nenhum pedido registrado.</p>
+    </main>
+</body>
+</html>

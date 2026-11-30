@@ -2,47 +2,52 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Produtos</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
 <body>
-    <h1>Produtos</h1>
+    <header class="topo">
+        <span class="marca">Loja</span>
+        <a th:href="@{/produtos}" class="ativo">Produtos</a>
+        <a th:href="@{/pedidos}">Pedidos</a>
+    </header>
 
-    <p th:if="${sucesso}" th:text="${sucesso}" style="color: green;"></p>
-    <p th:if="${erro}" th:text="${erro}" style="color: red;"></p>
+    <main class="conteudo">
+        <p class="alerta alerta-sucesso" th:if="${sucesso}" th:text="${sucesso}"></p>
+        <p class="alerta alerta-erro" th:if="${erro}" th:text="${erro}"></p>
 
-    <p><a th:href="@{/produtos/novo}">Novo produto</a></p>
+        <div class="barra">
+            <div>
+                <h1>Produtos</h1>
+            </div>
+            <a class="botao" th:href="@{/produtos/novo}">Novo produto</a>
+        </div>
 
-    <table border="1" cellpadding="6">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Descrição</th>
-                <th>Preço</th>
-                <th>Estoque</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="p : ${produtos}">
-                <td th:text="${p.id}"></td>
-                <td th:text="${p.nome}"></td>
-                <td th:text="${p.descricao}"></td>
-                <td th:text="'R$ ' + ${#numbers.formatDecimal(p.preco, 1, 'POINT', 2, 'COMMA')}"></td>
-                <td th:text="${p.estoque}"></td>
-                <td>
-                    <a th:href="@{/produtos/{id}/editar(id=${p.id})}">Editar</a>
+        <div class="grade">
+            <article class="poster" th:each="p : ${produtos}">
+                <div class="poster-topo">
+                    <span class="poster-numero" th:text="'Nº ' + ${#numbers.formatInteger(p.id, 3)}"></span>
+                        <span class="selo selo-esgotado" th:if="${p.estoque == 0}">Esgotado</span>
+                        <span class="selo selo-baixo" th:if="${p.estoque > 0 and p.estoque <= 5}">Estoque baixo</span>                </div>
+
+                <h2 class="poster-titulo" th:text="${p.nome}"></h2>
+                <p class="poster-desc" th:text="${p.descricao}"></p>
+                <div class="poster-preco"
+                     th:text="'R$ ' + ${#numbers.formatDecimal(p.preco, 1, 'POINT', 2, 'COMMA')}"></div>
+                <p class="poster-estoque" th:text="${p.estoque} + ' unidades em estoque'"></p>
+
+                <div class="acoes">
+                    <a class="botao botao-secundario" th:href="@{/produtos/{id}/editar(id=${p.id})}">Editar</a>
                     <form th:action="@{/produtos/{id}/remover(id=${p.id})}" method="post"
-                          style="display: inline;"
                           onsubmit="return confirm('Remover este produto?');">
-                        <button type="submit">Remover</button>
+                        <button type="submit" class="botao botao-perigo">Remover</button>
                     </form>
-                </td>
-            </tr>
-            <tr th:if="${#lists.isEmpty(produtos)}">
-                <td colspan="6">Nenhum produto cadastrado.</td>
-            </tr>
-        </tbody>
-    </table>
+                </div>
+            </article>
+        </div>
+
+        <p class="vazio" th:if="${#lists.isEmpty(produtos)}">Nenhum produto cadastrado.</p>
+    </main>
 </body>
 </html>
