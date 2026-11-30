@@ -1,5 +1,12 @@
-export const API_URL = 'http://192.168.0.94:8080';
+import { Platform } from 'react-native';
 
+const API_URL_WEB = 'http://localhost:8080';
+const API_URL_MOBILE = 'http://191.52.68.54:8080';
+
+export const API_URL =
+  Platform.OS === 'web'
+    ? API_URL_WEB
+    : API_URL_MOBILE;
 
 export async function listarProdutos() {
   let resposta;
