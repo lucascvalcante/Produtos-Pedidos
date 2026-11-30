@@ -1,7 +1,12 @@
 import { useState } from 'react';
-import { Alert, Button, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { criarPedido } from '../api';
 import { salvarIdPedido } from '../storage';
+import { cores } from '../tema';
+
+function formatarPreco(valor) {
+  return 'R$ ' + Number(valor).toFixed(2).replace('.', ',');
+}
 
 export default function NovoPedidoScreen({ route, navigation }) {
   const { produto } = route.params;
@@ -22,29 +27,78 @@ export default function NovoPedidoScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.nome}>{produto.nome}</Text>
-      <Text>{produto.descricao}</Text>
-      <Text>Estoque disponível: {produto.estoque}</Text>
+      <View style={styles.card}>
+        <Text style={styles.numero}>Nº {String(produto.id).padStart(3, '0')}</Text>
+        <Text style={styles.nome}>{produto.nome}</Text>
+        <Text style={styles.descricao}>{produto.descricao}</Text>
+        <Text style={styles.preco}>{formatarPreco(produto.preco)}</Text>
+        <Text style={styles.estoque}>{produto.estoque} unidades em estoque</Text>
 
-      <Text style={styles.rotulo}>Quantidade:</Text>
-      <TextInput
-        style={styles.campo}
-        value={quantidade}
-        onChangeText={setQuantidade}
-        keyboardType="numeric"
-      />
+        <Text style={styles.rotulo}>QUANTIDADE</Text>
+        <TextInput
+          style={styles.campo}
+          value={quantidade}
+          onChangeText={setQuantidade}
+          keyboardType="numeric"
+          placeholder="Ex.: 2"
+          placeholderTextColor={cores.textoSuave}
+          selectionColor={cores.rosa}
+        />
 
-      {erro !== '' && <Text style={styles.erro}>{erro}</Text>}
+        {erro !== '' && (
+          <View style={styles.erroCaixa}>
+            <Text style={styles.erro}>{erro}</Text>
+          </View>
+        )}
 
-      <Button title="Fazer pedido" onPress={confirmar} />
+        <Pressable
+          style={({ pressed }) => [styles.botao, pressed && styles.botaoPressionado]}
+          onPress={confirmar}
+        >
+          <Text style={styles.botaoTexto}>Fazer pedido</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, backgroundColor: '#fff' },
-  nome: { fontWeight: 'bold', fontSize: 20, marginBottom: 8 },
-  rotulo: { marginTop: 16 },
-  campo: { borderWidth: 1, borderColor: '#999', padding: 8, marginVertical: 8 },
-  erro: { color: 'red', marginBottom: 8 },
+  container: { flex: 1, padding: 16 },
+  card: {
+    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
+    borderTopWidth: 3,
+    borderTopColor: cores.rosa,
+    borderRadius: 12,
+    padding: 18,
+  },
+  numero: { color: cores.textoSuave, fontSize: 12, letterSpacing: 1.5, marginBottom: 6 },
+  nome: { color: cores.texto, fontSize: 22, fontWeight: '600', marginBottom: 4 },
+  descricao: { color: cores.textoSuave, marginBottom: 12 },
+  preco: { color: cores.ciano, fontSize: 26, fontWeight: '700' },
+  estoque: { color: cores.textoSuave, fontSize: 13, marginTop: 2, marginBottom: 20 },
+  rotulo: { color: cores.roxo, fontSize: 12, fontWeight: '600', letterSpacing: 1.5, marginBottom: 6 },
+  campo: {
+    backgroundColor: cores.campo,
+    color: cores.texto,
+    borderWidth: 1,
+    borderColor: cores.borda,
+    borderRadius: 8,
+    padding: 10,
+    fontSize: 16,
+    marginBottom: 14,
+  },
+  erroCaixa: {
+    padding: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: cores.perigo,
+    backgroundColor: 'rgba(255, 107, 107, 0.12)',
+    marginBottom: 14,
+  },
+  erro: { color: '#ff9b9b' },
+  botao: { backgroundColor: cores.rosa, borderRadius: 999, paddingVertical: 12, alignItems: 'center' },
+  botaoPressionado: { opacity: 0.8 },
+  botaoTexto: { color: '#1a1033', fontWeight: '700', fontSize: 16 },
 });
