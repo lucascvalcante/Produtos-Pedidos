@@ -1,5 +1,4 @@
 # Sistema de Produtos e Pedidos
-Lucas Cabeça Cavalcante
 
 O sistema permite gerenciar produtos e registrar pedidos por meio de três aplicações:
 
